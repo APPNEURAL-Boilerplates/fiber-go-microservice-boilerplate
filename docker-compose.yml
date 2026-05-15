@@ -1,0 +1,16 @@
+services:
+  fiber-microservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fiber-microservice
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "/server", "||", "exit", "1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
